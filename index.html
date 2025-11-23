@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIILS Institute | Excellence Linguistique Panafricaine</title>
+    <meta name="description" content="Institut Panafricain des Langues Internationales - Votre passeport pour une meilleure maîtrise de l'anglais en Afrique. Cours intensifs, certifications CECRL, préparation TOEFL/IELTS/TOEIC.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: hsl(215, 80%, 18%);
+            --primary-foreground: hsl(0, 0%, 98%);
+            --secondary: hsl(155, 65%, 45%);
+            --secondary-foreground: hsl(0, 0%, 98);
+            --accent: hsl(45, 90%, 55%);
+            --accent-foreground: hsl(215, 80%, 18%);
+            --background: hsl(0, 0%, 100%);
+            --foreground: hsl(215, 25%, 15%);
+            --muted: hsl(210, 40%, 96%);
+            --muted-foreground: hsl(215, 15%, 45%);
+            --border: hsl(214, 30%, 90%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--foreground);
+            background: var(--background);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px -4px rgba(32, 63, 96, 0.15);
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--muted-foreground);
+        }
+
+        nav.scrolled .logo-text h1 {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            padding: 8px 16px;
+            text-decoration: none;
+            color: var(--primary-foreground);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--foreground);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            color: var(--primary-foreground);
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled .lang-btn {
+            color: var(--foreground);
+        }
+
+        .lang-btn:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, hsl(215, 80%, 18%), hsl(215, 70%, 35%));
+            z-index: -2;
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(247, 200, 67, 0.3);
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.1); opacity: 0.6; }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--primary-foreground);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--accent);
+            font-weight: bold;
+            margin: 32px 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+            box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary-foreground);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 64px;
+            padding-top: 64px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--muted-foreground);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bg-muted {
+            background: hsl(210, 40%, 96%);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px -6px rgba(32, 63, 96, 0.25);
+        }
+
+        .card-header {
+            padding: 32px;
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        .icon-primary {
+            background: linear-gradient(135deg, hsl(215, 80%, 18%), hsl(215, 70%, 35%));
+            color: var(--primary-foreground);
+        }
+
+        .icon-secondary {
+            background: linear-gradient(135deg, hsl(155, 65%, 45%), hsl(155, 75%, 55%));
+            color: var(--secondary-foreground);
+        }
+
+        .icon-accent {
+            background: linear-gradient(135deg, hsl(45, 90%, 55%), hsl(45, 85%, 65%));
+            color: var(--accent-foreground);
+        }
+
+        .grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .img-hero {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 30px -6px rgba(32, 63, 96, 0.25);
+        }
+
+        /* CEO Section */
+        .ceo-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+            padding: 48px;
+        }
+
+        .ceo-avatar {
+            width: 192px;
+            height: 192px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hsl(215, 80%, 18%), hsl(215, 70%, 35%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-foreground);
+            box-shadow: 0 8px 30px -6px rgba(32, 63, 96, 0.25);
+            flex-shrink: 0;
+        }
+
+        .ceo-info {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .ceo-info h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .ceo-info p {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+        }
+
+        .ceo-quote {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .quote-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Pricing */
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: rgba(210, 220, 240, 0.5);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .contact-card {
+            display: flex;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            padding: 48px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-foreground);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted-foreground);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: var(--muted);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .badge-primary {
+            background: rgba(32, 63, 96, 0.1);
+            color: var(--primary);
+        }
+
+        .price-box {
+            background: rgba(247, 200, 67, 0.1);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .price-box .price {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .price-box p {
+            font-size: 14px;
+            color: var(--muted-foreground);
+            margin-top: 4px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feature-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active a {
+                color: var(--foreground);
+                padding: 12px;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .ceo-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .img-hero {
+                height: 250px;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            animation: slideInRight 0.3s;
+            z-index: 3000;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .toast-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .toast-description {
+            font-size: 14px;
+            color: var(--muted-foreground);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="container">
+            <div class="logo" onclick="scrollToSection('home')">
+                <img src="src/assets/logo.jpg" alt="PAIILS Logo" onerror="this.style.display='none'">
+                <div class="logo-text">
+                    <h1>PAIILS</h1>
+                    <p>Institute</p>
+                </div>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-i18n="nav.home" onclick="scrollToSection('home')">Accueil</a></li>
+                <li><a href="#courses" data-i18n="nav.courses" onclick="scrollToSection('courses')">Formations</a></li>
+                <li><a href="#certifications" data-i18n="nav.certifications" onclick="scrollToSection('certifications')">Certifications</a></li>
+                <li><a href="#immersion" data-i18n="nav.immersion" onclick="scrollToSection('immersion')">Immersion</a></li>
+                <li><a href="#services" data-i18n="nav.services" onclick="scrollToSection('services')">Services</a></li>
+                <li><a href="#pricing" data-i18n="nav.pricing" onclick="scrollToSection('pricing')">Tarifs</a></li>
+                <li><a href="#contact" data-i18n="nav.contact" onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="lang-btn" onclick="toggleLanguage()">
+                    🌐 <span id="currentLang">FR</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>PAIILS INSTITUTE</h1>
+                <p data-i18n="hero.slogan">Votre passeport pour une meilleure maîtrise de l'anglais en Afrique</p>
+                <div class="hero-tagline" data-i18n="hero.tagline">Osez l'Excellence Linguistique Panafricaine</div>
+                
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="scrollToSection('contact')">
+                        <span data-i18n="hero.cta">Commencer Maintenant</span> →
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('about')">
+                        📖 <span data-i18n="hero.learn">En Savoir Plus</span>
+                    </button>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">A1-C2</div>
+                        <div class="stat-label">CEFR Levels</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2019</div>
+                        <div class="stat-label">Founded</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Pan-African</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="about.title">Bienvenue à l'Institut PAIILS</h2>
+                <p data-i18n="about.description">Dans un marché mondialisé, la langue anglaise n'est plus une option, c'est le véhicule essentiel de l'innovation, du commerce et de l'intégration. PAIILS est né de la conviction que l'Afrique mérite d'être à l'avant-garde de cette communication.</p>
+            </div>
+            
+            <img src="src/assets/professional-success.jpg" alt="Professional Success" class="img-hero" onerror="this.style.display='none'">
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="icon-wrapper icon-secondary">🎯</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 12px;">Mission</h3>
+                        <p data-i18n="about.mission">Dédicacé à l'enseignement pratique et professionnel de l'anglais par une approche pédagogique simple, efficace et reconnue.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <div class="icon-wrapper icon-accent">🏆</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 12px;">Notre Engagement</h3>
+                        <p data-i18n="about.engagement">Bâtir une Afrique unie et compétente, où la maîtrise de l'anglais est un atout accessible à tous.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO Section -->
+    <section class="bg-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="ceo.title">Message du CEO</h2>
+            </div>
+            
+            <div class="card">
+                <div class="ceo-card">
+                    <div style="text-align: center;">
+                        <div class="ceo-avatar">SO</div>
+                        <div class="ceo-info">
+                            <h3 data-i18n="ceo.name">SIDIKOU OUSSOUKPEVI</h3>
+                            <p data-i18n="ceo.role">Fondateur & CEO</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ceo-quote">
+                        <div class="quote-icon">❝</div>
+                        <blockquote data-i18n="ceo.quote">
+                            Mon engagement est total : offrir une formation où l'hésitation se transforme en fluidité, et le silence en confiance. A PAIILS, nous ne vous apprenons pas seulement des mots ; nous vous donnons la clé pour ouvrir les portes du monde.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="container">
+            <img src="src/assets/students-group.jpg" alt="PAIILS Students" class="img-hero" onerror="this.style.display='none'">
+            
+            <div class="section-header">
+                <h2 data-i18n="courses.title">Maîtriser l'Anglais, Étape par Étape</h2>
+                <p data-i18n="courses.subtitle">Les Cours Intensifs et Réguliers</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-secondary">📖</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="courses.beginner">Débutant (A1-A2)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="courses.beginner.desc" style="margin-bottom: 16px;">Acquérir les bases : salutations, grammaire essentielle, construction de phrases simples, compréhension orale de base.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="openModal('courseModal')">S'inscrire Maintenant</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-primary">📈</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="courses.intermediate">Intermédiaire (B1-B2)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="courses.intermediate.desc" style="margin-bottom: 16px;">Développer l'aisance : s'exprimer sur des sujets familiers, débattre, rédaction de textes clairs, compréhension de la presse et des médias.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="openModal('courseModal')">S'inscrire Maintenant</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-accent">🏆</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="courses.advanced">Avancé (C1-C2)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="courses.advanced.desc" style="margin-bottom: 16px;">Maîtrise totale : s'exprimer spontanément, sans effort, comprendre tout type de discours, argumenter de manière structurée.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="openModal('courseModal')">S'inscrire Maintenant</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px;">
+                <button class="btn btn-primary" onclick="openModal('courseModal')">Commencer Votre Parcours</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="bg-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="cert.title">Maîtrise Certifiée</h2>
+                <p data-i18n="cert.subtitle">Accélérer Votre Réussite : Des Compétences Reconnues Mondialement</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-primary">✓</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="cert.cecrl">Alignement sur le CECRL</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="cert.cecrl.desc" style="margin-bottom: 16px;">Nos programmes sont rigoureusement alignés sur le Cadre Européen Commun de Référence pour les Langues (niveaux A1 à C2).</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="badge badge-primary">A1</span>
+                            <span class="badge badge-primary">A2</span>
+                            <span class="badge badge-primary">B1</span>
+                            <span class="badge badge-primary">B2</span>
+                            <span class="badge badge-primary">C1</span>
+                            <span class="badge badge-primary">C2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-secondary">🎓</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="cert.prep">Préparation aux Tests Internationaux</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="cert.prep.desc" style="margin-bottom: 16px;">TOEFL, IELTS, TOEIC - Nous vous préparons aux examens les plus demandés avec des stratégies d'examen éprouvées.</p>
+                        <ul class="feature-list">
+                            <li>TOEFL</li>
+                            <li>IELTS</li>
+                            <li>TOEIC</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immersion Section -->
+    <section id="immersion">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="immersion.title">Immersion et Culture</h2>
+                <p data-i18n="immersion.subtitle">Vivre la Langue : Immersion Totale et Détente</p>
+            </div>
+            
+            <img src="src/assets/immersion-ghana.jpg" alt="Immersion au Ghana" class="img-hero" onerror="this.style.display='none'">
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-secondary">✈️</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="immersion.bath.title">Bain Linguistique Annuel au Ghana</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="immersion.bath.desc" style="margin-bottom: 16px;">Chaque mois d'août, vivez une transformation linguistique totale dans un environnement anglophone. Politique stricte du "English Only" appliquée.</p>
+                        <div class="price-box">
+                            <div class="price">300,000 CFA</div>
+                            <p>Tout inclus : Transport, hébergement, repas</p>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Août • Ghana</li>
+                            <li>Politique "English Only"</li>
+                            <li>Tout Inclus: Transport + Hébergement</li>
+                        </ul>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="scrollToSection('contact')">Réserver Ma Place</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-accent">🎬</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="immersion.movie.title">Moovie Session</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="immersion.movie.desc" style="margin-bottom: 16px;">Tous les samedis soirs - Cinéma, débat et connexion. Un espace convivial où l'apprentissage se transforme en plaisir.</p>
+                        <div class="price-box">
+                            <div class="price">10,000 CFA/mois</div>
+                            <p>Tous les samedis soirs + rafraîchissements</p>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Tous les samedis soirs</li>
+                            <li>Cinéma + Débat en Anglais</li>
+                            <li>Rafraîchissements Inclus</li>
+                        </ul>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="scrollToSection('contact')">Rejoindre la Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="services.title">Communication Sans Barrière</h2>
+                <p data-i18n="services.subtitle">Services Linguistiques PAIILS : Précision, Conformité et Expertise</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card" onclick="openModal('translationModal')" style="cursor: pointer;">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-primary">📄</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="services.translation">Service de Traduction</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="services.translation.desc" style="margin-bottom: 16px;">Traduction professionnelle de documents juridiques, académiques, commerciaux et techniques. Certification disponible.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="event.stopPropagation(); openModal('translationModal')">Demander un Devis</button>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="openModal('interpretationModal')" style="cursor: pointer;">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-secondary">🎤</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="services.interpretation">Service d'Interprétation</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="services.interpretation.desc" style="margin-bottom: 16px;">Interprétation simultanée et consécutive pour vos événements, conférences et réunions d'affaires.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="event.stopPropagation(); openModal('interpretationModal')">Demander un Devis</button>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="openModal('tourismModal')" style="cursor: pointer;">
+                    <div class="card-header">
+                        <div class="icon-wrapper icon-accent">🧭</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="services.tourism">Tourisme Linguistique et Culturel</h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="services.tourism.desc" style="margin-bottom: 16px;">Découvrez l'Afrique avec des guides linguistiques experts. Voyages immersifs et sécurisés.</p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="event.stopPropagation(); openModal('tourismModal')">Demander un Devis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="pricing.title">Tarifs et Modalités</h2>
+                <p data-i18n="pricing.subtitle">Structure tarifaire transparente et compétitive</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, hsl(215, 80%, 18%), hsl(215, 70%, 35%)); color: white;">
+                        <h3 style="font-size: 1.5rem; font-weight: bold;" data-i18n="pricing.courses">Cours et Formations</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="price-item">
+                            <span data-i18n="pricing.student.group">Étudiant (Groupe de 10)</span>
+                            <span class="price">75,000 CFA</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-i18n="pricing.student.private">Étudiant (Individuel)</span>
+                            <span class="price">150,000 CFA</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-i18n="pricing.professional">Professionnels (Groupe)</span>
+                            <span class="price">150,000 CFA</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-i18n="pricing.custom">Cours Privé sur Mesure</span>
+                            <span class="price">200,000 CFA</span>
+                        </div>
+                        <p style="text-align: center; margin-top: 16px; font-size: 14px; color: var(--muted-foreground);" data-i18n="pricing.monthly">Prix mensuels</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, hsl(155, 65%, 45%), hsl(155, 75%, 55%)); color: white;">
+                        <h3 style="font-size: 1.5rem; font-weight: bold;" data-i18n="pricing.activities">Immersion & Activités</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="price-item">
+                            <div>
+                                <div data-i18n="pricing.movie">Moovie Session (Mensuel)</div>
+                            </div>
+                            <span class="price">10,000 CFA</span>
+                        </div>
+                        <div class="price-item">
+                            <div>
+                                <div data-i18n="pricing.bath">Bain Linguistique (Ghana)</div>
+                                <small style="font-style: italic; color: var(--muted-foreground);" data-i18n="pricing.all.included">Tout inclus</small>
+                            </div>
+                            <span class="price">300,000 CFA</span>
+                        </div>
+                        <div style="background: rgba(247, 200, 67, 0.1); padding: 16px; border-radius: 8px; border: 2px solid rgba(247, 200, 67, 0.2); margin-top: 16px;">
+                            <p style="text-align: center; font-weight: 600;">Services Linguistiques<br>(Traduction, Interprétation, Tourisme)</p>
+                            <p style="text-align: center; color: var(--accent); font-weight: bold; margin-top: 8px;">Devis sur Mesure</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="contact.title">Contactez-Nous</h2>
+                <p data-i18n="contact.subtitle">Nous sommes à votre écoute</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div>
+                    <div class="card" style="margin-bottom: 24px;">
+                        <div class="contact-card">
+                            <div class="icon-wrapper icon-primary" style="flex-shrink: 0;">📍</div>
+                            <div>
+                                <h3 style="font-weight: bold; color: var(--primary); margin-bottom: 8px;" data-i18n="contact.address">Adresse</h3>
+                                <p style="color: var(--muted-foreground);" data-i18n="contact.address.detail">Calavi, von de Académie Photo en allant vers le carrefour Arconville, Bénin</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-bottom: 24px;">
+                        <div class="contact-card">
+                            <div class="icon-wrapper icon-secondary" style="flex-shrink: 0;">📞</div>
+                            <div>
+                                <h3 style="font-weight: bold; color: var(--primary); margin-bottom: 8px;" data-i18n="contact.phone">Téléphone</h3>
+                                <p style="color: var(--muted-foreground);">+229 01 90 97 47 67</p>
+                                <p style="color: var(--muted-foreground);">+229 01 96 10 62 72</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="contact-card">
+                            <div class="icon-wrapper icon-accent" style="flex-shrink: 0;">✉️</div>
+                            <div>
+                                <h3 style="font-weight: bold; color: var(--primary); margin-bottom: 8px;" data-i18n="contact.email">Email</h3>
+                                <p style="color: var(--muted-foreground);">contactpaiils@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" data-i18n="contact.form.title">Envoyez-nous un message</h3>
+                    </div>
+                    <div class="card-content">
+                        <form onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Nom complet" data-i18n-placeholder="contact.form.name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-input" placeholder="Email" data-i18n-placeholder="contact.form.email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-input" placeholder="Téléphone" data-i18n-placeholder="contact.form.phone" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-textarea" placeholder="Votre message" data-i18n-placeholder="contact.form.message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.form.submit">Envoyer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div style="grid-column: span 2;">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">P</div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; font-weight: bold;">PAIILS INSTITUTE</h3>
+                        </div>
+                    </div>
+                    <p style="opacity: 0.8; margin-bottom: 16px;" data-i18n="footer.tagline">Excellence Linguistique Panafricaine</p>
+                    <div style="font-size: 14px; opacity: 0.8;">
+                        <div style="margin-bottom: 8px;">📞 +229 01 90 97 47 67</div>
+                        <div>✉️ contactpaiils@gmail.com</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="font-weight: bold; font-size: 1.1rem; margin-bottom: 16px;" data-i18n="footer.links">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+                        <li><a href="#courses" data-i18n="nav.courses">Formations</a></li>
+                        <li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li>
+                        <li><a href="#immersion" data-i18n="nav.immersion">Immersion</a></li>
+                        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                        <li><a href="#pricing" data-i18n="nav.pricing">Tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="font-weight: bold; font-size: 1.1rem; margin-bottom: 16px;" data-i18n="footer.follow">Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61580377825014" target="_blank" class="social-link">f</a>
+                        <a href="#" target="_blank" class="social-link">📷</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 PAIILS Institute. <span data-i18n="footer.rights">Tous droits réservés</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Course Registration Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-wrapper icon-primary">📖</div>
+                <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Inscription aux Cours</h3>
+                <button class="modal-close" onclick="closeModal('courseModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleFormSubmit(event, 'courseModal')">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" required>
+                            <option value="">Niveau souhaité</option>
+                            <option value="a1-a2">Débutant (A1-A2)</option>
+                            <option value="b1-b2">Intermédiaire (B1-B2)</option>
+                            <option value="c1-c2">Avancé (C1-C2)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" required>
+                            <option value="">Formule</option>
+                            <option value="student-group">Étudiant (Groupe)</option>
+                            <option value="student-private">Étudiant (Individuel)</option>
+                            <option value="professional">Professionnel</option>
+                            <option value="custom">Privé sur Mesure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" class="form-input" placeholder="Date de début souhaitée" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-textarea" placeholder="Message (optionnel)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Soumettre l'inscription</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Translation Modal -->
+    <div id="translationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-wrapper icon-primary">📄</div>
+                <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Demande de Devis - Traduction</h3>
+                <button class="modal-close" onclick="closeModal('translationModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleFormSubmit(event, 'translationModal')">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" required>
+                            <option value="">Type de service</option>
+                            <option value="translation">Traduction</option>
+                            <option value="certified">Traduction Certifiée</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" required>
+                            <option value="">Domaine du document</option>
+                            <option value="legal">Juridique</option>
+                            <option value="academic">Académique</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="technical">Technique</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-textarea" placeholder="Description détaillée (type de document, nombre de pages, langues source et cible)" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Demander un Devis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interpretation Modal -->
+    <div id="interpretationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-wrapper icon-secondary">🎤</div>
+                <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Demande de Devis - Interprétation</h3>
+                <button class="modal-close" onclick="closeModal('interpretationModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleFormSubmit(event, 'interpretationModal')">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" required>
+                            <option value="">Type d'interprétation</option>
+                            <option value="simultaneous">Interprétation Simultanée</option>
+                            <option value="consecutive">Interprétation Consécutive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" class="form-input" placeholder="Date de l'événement" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Durée estimée (heures)" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-textarea" placeholder="Description de l'événement (type, nombre de participants, langues requises)" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Demander un Devis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tourism Modal -->
+    <div id="tourismModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-wrapper icon-accent">🧭</div>
+                <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Demande de Devis - Tourisme</h3>
+                <button class="modal-close" onclick="closeModal('tourismModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleFormSubmit(event, 'tourismModal')">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Destination souhaitée en Afrique" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Durée du séjour (jours)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" class="form-input" placeholder="Nombre de participants" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-textarea" placeholder="Vos préférences et attentes pour ce voyage" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Demander un Devis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-title" id="toastTitle"></div>
+        <div class="toast-description" id="toastDescription"></div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            fr: {
+                'nav.home': 'Accueil',
+                'nav.courses': 'Formations',
+                'nav.certifications': 'Certifications',
+                'nav.immersion': 'Immersion & Culture',
+                'nav.services': 'Services',
+                'nav.pricing': 'Tarifs',
+                'nav.contact': 'Contact',
+                'hero.slogan': 'Votre passeport pour une meilleure maîtrise de l\'anglais en Afrique',
+                'hero.tagline': 'Osez l\'Excellence Linguistique Panafricaine',
+                'hero.cta': 'Commencer Maintenant',
+                'hero.learn': 'En Savoir Plus',
+                'about.title': 'Bienvenue à l\'Institut PAIILS',
+                'about.description': 'Dans un marché mondialisé, la langue anglaise n\'est plus une option, c\'est le véhicule essentiel de l\'innovation, du commerce et de l\'intégration. PAIILS est né de la conviction que l\'Afrique mérite d\'être à l\'avant-garde de cette communication.',
+                'about.mission': 'Dédicacé à l\'enseignement pratique et professionnel de l\'anglais par une approche pédagogique simple, efficace et reconnue.',
+                'about.engagement': 'Bâtir une Afrique unie et compétente, où la maîtrise de l\'anglais est un atout accessible à tous.',
+                'ceo.title': 'Message du CEO',
+                'ceo.name': 'SIDIKOU OUSSOUKPEVI',
+                'ceo.role': 'Fondateur & CEO',
+                'ceo.quote': 'Mon engagement est total : offrir une formation où l\'hésitation se transforme en fluidité, et le silence en confiance. A PAIILS, nous ne vous apprenons pas seulement des mots ; nous vous donnons la clé pour ouvrir les portes du monde.',
+                'courses.title': 'Maîtriser l\'Anglais, Étape par Étape',
+                'courses.subtitle': 'Les Cours Intensifs et Réguliers',
+                'courses.beginner': 'Débutant (A1-A2)',
+                'courses.intermediate': 'Intermédiaire (B1-B2)',
+                'courses.advanced': 'Avancé (C1-C2)',
+                'courses.beginner.desc': 'Acquérir les bases : salutations, grammaire essentielle, construction de phrases simples, compréhension orale de base.',
+                'courses.intermediate.desc': 'Développer l\'aisance : s\'exprimer sur des sujets familiers, débattre, rédaction de textes clairs, compréhension de la presse et des médias.',
+                'courses.advanced.desc': 'Maîtrise totale : s\'exprimer spontanément, sans effort, comprendre tout type de discours, argumenter de manière structurée.',
+                'cert.title': 'Maîtrise Certifiée',
+                'cert.subtitle': 'Accélérer Votre Réussite : Des Compétences Reconnues Mondialement',
+                'cert.cecrl': 'Alignement sur le CECRL',
+                'cert.cecrl.desc': 'Nos programmes sont rigoureusement alignés sur le Cadre Européen Commun de Référence pour les Langues (niveaux A1 à C2).',
+                'cert.prep': 'Préparation aux Tests Internationaux',
+                'cert.prep.desc': 'TOEFL, IELTS, TOEIC - Nous vous préparons aux examens les plus demandés avec des stratégies d\'examen éprouvées.',
+                'immersion.title': 'Immersion et Culture',
+                'immersion.subtitle': 'Vivre la Langue : Immersion Totale et Détente',
+                'immersion.bath.title': 'Bain Linguistique Annuel au Ghana',
+                'immersion.bath.desc': 'Chaque mois d\'août, vivez une transformation linguistique totale dans un environnement anglophone. Politique stricte du "English Only" appliquée.',
+                'immersion.movie.title': 'Moovie Session',
+                'immersion.movie.desc': 'Tous les samedis soirs - Cinéma, débat et connexion. Un espace convivial où l\'apprentissage se transforme en plaisir.',
+                'services.title': 'Communication Sans Barrière',
+                'services.subtitle': 'Services Linguistiques PAIILS : Précision, Conformité et Expertise',
+                'services.translation': 'Service de Traduction',
+                'services.translation.desc': 'Traduction professionnelle de documents juridiques, académiques, commerciaux et techniques. Certification disponible.',
+                'services.interpretation': 'Service d\'Interprétation',
+                'services.interpretation.desc': 'Interprétation simultanée et consécutive pour vos événements, conférences et réunions d\'affaires.',
+                'services.tourism': 'Tourisme Linguistique et Culturel',
+                'services.tourism.desc': 'Découvrez l\'Afrique avec des guides linguistiques experts. Voyages immersifs et sécurisés.',
+                'pricing.title': 'Tarifs et Modalités',
+                'pricing.subtitle': 'Structure tarifaire transparente et compétitive',
+                'pricing.courses': 'Cours et Formations',
+                'pricing.activities': 'Immersion & Activités',
+                'pricing.student.group': 'Étudiant (Groupe de 10)',
+                'pricing.student.private': 'Étudiant (Individuel)',
+                'pricing.professional': 'Professionnels (Groupe)',
+                'pricing.custom': 'Cours Privé sur Mesure',
+                'pricing.movie': 'Moovie Session (Mensuel)',
+                'pricing.bath': 'Bain Linguistique (Ghana)',
+                'pricing.monthly': 'Prix mensuels',
+                'pricing.all.included': 'Tout inclus',
+                'contact.title': 'Contactez-Nous',
+                'contact.subtitle': 'Nous sommes à votre écoute',
+                'contact.address': 'Adresse',
+                'contact.address.detail': 'Calavi, von de Académie Photo en allant vers le carrefour Arconville, Bénin',
+                'contact.phone': 'Téléphone',
+                'contact.email': 'Email',
+                'contact.form.title': 'Envoyez-nous un message',
+                'contact.form.name': 'Nom complet',
+                'contact.form.email': 'Email',
+                'contact.form.phone': 'Téléphone',
+                'contact.form.message': 'Votre message',
+                'contact.form.submit': 'Envoyer',
+                'contact.form.success': 'Message envoyé avec succès!',
+                'footer.tagline': 'Excellence Linguistique Panafricaine',
+                'footer.links': 'Liens Rapides',
+                'footer.follow': 'Suivez-nous',
+                'footer.rights': 'Tous droits réservés'
+            },
+            en: {
+                'nav.home': 'Home',
+                'nav.courses': 'Courses',
+                'nav.certifications': 'Certifications',
+                'nav.immersion': 'Immersion & Culture',
+                'nav.services': 'Services',
+                'nav.pricing': 'Pricing',
+                'nav.contact': 'Contact',
+                'hero.slogan': 'Your passport to better English mastery in Africa',
+                'hero.tagline': 'Dare Pan-African Linguistic Excellence',
+                'hero.cta': 'Get Started Now',
+                'hero.learn': 'Learn More',
+                'about.title': 'Welcome to PAIILS Institute',
+                'about.description': 'In a globalized market, the English language is no longer an option, it is the essential vehicle of innovation, trade and integration. PAIILS was born from the conviction that Africa deserves to be at the forefront of this communication.',
+                'about.mission': 'Dedicated to practical and professional English teaching through a simple, effective and recognized pedagogical approach.',
+                'about.engagement': 'Building a united and competent Africa, where English proficiency is an asset accessible to all.',
+                'ceo.title': 'CEO Message',
+                'ceo.name': 'SIDIKOU OUSSOUKPEVI',
+                'ceo.role': 'Founder & CEO',
+                'ceo.quote': 'My commitment is total: to offer training where hesitation transforms into fluency, and silence into confidence. At PAIILS, we don\'t just teach you words; we give you the key to open the doors of the world.',
+                'courses.title': 'Master English, Step by Step',
+                'courses.subtitle': 'Intensive and Regular Courses',
+                'courses.beginner': 'Beginner (A1-A2)',
+                'courses.intermediate': 'Intermediate (B1-B2)',
+                'courses.advanced': 'Advanced (C1-C2)',
+                'courses.beginner.desc': 'Acquire the basics: greetings, essential grammar, simple sentence construction, basic oral comprehension.',
+                'courses.intermediate.desc': 'Develop fluency: express yourself on familiar topics, debate, write clear texts, understand the press and media.',
+                'courses.advanced.desc': 'Total mastery: express yourself spontaneously, effortlessly, understand any type of discourse, argue in a structured manner.',
+                'cert.title': 'Certified Mastery',
+                'cert.subtitle': 'Accelerate Your Success: Globally Recognized Skills',
+                'cert.cecrl': 'CEFR Alignment',
+                'cert.cecrl.desc': 'Our programs are rigorously aligned with the Common European Framework of Reference for Languages (levels A1 to C2).',
+                'cert.prep': 'International Test Preparation',
+                'cert.prep.desc': 'TOEFL, IELTS, TOEIC - We prepare you for the most demanded exams with proven test strategies.',
+                'immersion.title': 'Immersion and Culture',
+                'immersion.subtitle': 'Live the Language: Total Immersion and Relaxation',
+                'immersion.bath.title': 'Annual Language Bath in Ghana',
+                'immersion.bath.desc': 'Every August, experience a total linguistic transformation in an English-speaking environment. Strict "English Only" policy applied.',
+                'immersion.movie.title': 'Movie Session',
+                'immersion.movie.desc': 'Every Saturday evening - Cinema, debate and connection. A friendly space where learning transforms into pleasure.',
+                'services.title': 'Communication Without Barriers',
+                'services.subtitle': 'PAIILS Language Services: Precision, Compliance and Expertise',
+                'services.translation': 'Translation Service',
+                'services.translation.desc': 'Professional translation of legal, academic, commercial and technical documents. Certification available.',
+                'services.interpretation': 'Interpretation Service',
+                'services.interpretation.desc': 'Simultaneous and consecutive interpretation for your events, conferences and business meetings.',
+                'services.tourism': 'Linguistic and Cultural Tourism',
+                'services.tourism.desc': 'Discover Africa with expert language guides. Immersive and secure travel.',
+                'pricing.title': 'Pricing and Terms',
+                'pricing.subtitle': 'Transparent and competitive pricing structure',
+                'pricing.courses': 'Courses and Training',
+                'pricing.activities': 'Immersion & Activities',
+                'pricing.student.group': 'Student (Group of 10)',
+                'pricing.student.private': 'Student (Individual)',
+                'pricing.professional': 'Professional (Group)',
+                'pricing.custom': 'Custom Private Course',
+                'pricing.movie': 'Movie Session (Monthly)',
+                'pricing.bath': 'Language Bath (Ghana)',
+                'pricing.monthly': 'Monthly prices',
+                'pricing.all.included': 'All inclusive',
+                'contact.title': 'Contact Us',
+                'contact.subtitle': 'We are listening to you',
+                'contact.address': 'Address',
+                'contact.address.detail': 'Calavi, von de Académie Photo going to carrefour Arconville, Benin',
+                'contact.phone': 'Phone',
+                'contact.email': 'Email',
+                'contact.form.title': 'Send us a message',
+                'contact.form.name': 'Full name',
+                'contact.form.email': 'Email',
+                'contact.form.phone': 'Phone',
+                'contact.form.message': 'Your message',
+                'contact.form.submit': 'Send',
+                'contact.form.success': 'Message sent successfully!',
+                'footer.tagline': 'Pan-African Linguistic Excellence',
+                'footer.links': 'Quick Links',
+                'footer.follow': 'Follow us',
+                'footer.rights': 'All rights reserved'
+            }
+        };
+
+        let currentLang = 'fr';
+
+        // Initialize particles
+        function createParticles() {
+            const container = document.getElementById('heroParticles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 3}s`;
+                particle.style.animationDuration = `${2 + Math.random() * 3}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        // Scroll functions
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                closeMobileMenu();
+            }
+        }
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Language toggle
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            document.getElementById('currentLang').textContent = currentLang.toUpperCase();
+            updateTranslations();
+        }
+
+        function updateTranslations() {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+            
+            const placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Toast notification
+        function showToast(title, description) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastDescription').textContent = description;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 5000);
+        }
+
+        // Form submissions
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Message envoyé avec succès!', 'Nous vous répondrons dans les plus brefs délais.');
+            e.target.reset();
+        }
+
+        function handleFormSubmit(e, modalId) {
+            e.preventDefault();
+            showToast('Demande reçue!', 'Notre équipe vous contactera rapidement.');
+            closeModal(modalId);
+            e.target.reset();
+        }
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            updateTranslations();
+        });
+    </script>
+</body>
+</html>
